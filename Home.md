@@ -91,6 +91,7 @@ val orderJoin = ordersMap.join(order_itemsMap)
 val orderJoinMap = orderJoin.map(rec => rec._2)
 
 val orderJoinMapRBK = orderJoinMap.reduceByKey(_+_)
+val orderJoinMapRBKTab= orderJoinMapRBK.map(rec => (rec._1+'|'+rec._2)) <- O/P as Tab delimeted
 
 val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
 
