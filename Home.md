@@ -1,0 +1,155 @@
+Itversity:
+
+Local data in Itversity - /home/shubhaprasadsamal/data
+
+HDFS data in itversity - /user/shubhaprasadsamal/data/wordcount/wordcount.txt
+
+eez4Fohz ah(chohtokaev2ushahlaes
+eez4Fohz ah(chohtokaev2ushahlaes
+www.bigdata-labs.com
+https://github.com/dgadiraju/data
+gw01.itversity.com:8080 
+
+Sqoop: $ mysql -u retail_dba -h nn01.itversity.com -p
+Testing Scoop connectivity: $ sqoop eval - -connect “jdbc:mysql://nn01.itversity.com:3306/retail_db” \
+					> - -username retail_dba \
+					> - -password itversity \
+					> - -query “Select count(1) from orders”;
+
+Spark: $ spark -shell
+
+
+- Identify unique project issues under the RFP 
+- Identification and seggregation of potential test cases
+- Timeline and $ value Estimation
+- Format & Proposal Timelines
+- Presentation Preparation
+- Periodic updates to leadership team
+
+
+- Estimation Approach
+- Identification of potential test cases
+- Segregating test cases into Modular
+
+- F5067346CA - MS Office Pro Code CFJT2-NT766-37QVJ-PRG7W-2GYVH
+
+Spark step in IntelliJ:
+
+Scala-Build.sbt:
+
+        name := "wlabs"
+
+
+	version := "1.0"
+
+
+	scalaVersion := "2.11.8"
+
+
+	libraryDependencies += "mysql" % "mysql-connector-java" % "5.1.36"
+
+
+	libraryDependencies += "com.typesafe" % "config" % "1.3.1"
+
+
+	libraryDependencies += "org.apache.spark" % "spark-core_2.10" % "1.6.2"
+
+scala-application.properties
+
+        dev.host = nn01.itversity.com
+	dev.port = 3306
+	dev.db = hr
+	dev.user = hr_ro
+	dev.pw = itversity
+
+To lunch Scala from you Local:
+
+ -Go to projects under where IdeaProjects
+
+> cd /IdeaProjects/ScalaLab
+
+> sbt console
+
+Spark:
+
+import org.apache.spark.SparkConf
+import org.apache.spark.SparkContext
+
+
+val conf = new org.apache.spark.SparkConf().setAppName("Test").setMaster("local")
+val sc = new org.apache.spark.SparkContext(conf)
+
+val orders = sc.textFile("/Users/hadoop/Desktop/data-master/retail_db/orders")
+val ordersFilter = orders.filter(rec => rec.split(",")(3) == "CLOSED" || rec.split(",")(3) == "COMPLETE")
+val ordersMap = ordersFilter.map(rec => (rec.split(“,”)(0).toInt,rec.split(",")(1)))
+
+val order_items = sc.textFile("/Users/hadoop/Desktop/data-master/retail_db/order_items")
+val order_itemsMap = order_items.map(rec => (rec.split(“,”)(1).toInt,rec.split(“,”)(4).toDouble))
+
+val orderJoin = ordersMap.join(order_itemsMap)
+
+val orderJoinMap = orderJoin.map(rec => rec._2)
+
+val orderJoinMapRBK = orderJoinMap.reduceByKey(_+_)
+
+val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
+
+*** Write the same program using aggregateByKey
+
+
+09/01/2017 - Class 10
+
+Create New file:
+
+	CAT:
+		
+		cat>word count.txt
+		copy the text
+		Press [Enter]
+		Press [Ctrl] - [D] - To come out from the editor
+	
+	vi Editor:
+
+		:
+		q!
+
+Couple of Map transformation:
+
+Scala> ”BLACK|SPADE|2".split("\\|")
+res5: Array[String] = Array(BLACK, SPADE, 2)
+
+Scala> "BLACK-SPADE-2".split("-")
+res8: Array[String] = Array(BLACK, SPADE, 2)
+
+Scala> "BLACK SPADE 2".split(“\t”)
+res8: Array[String] = Array(BLACK, SPADE, 2)
+
+RDD map - first element starts with 0
+
+Cards Programing:
+
+> cd /IdeaProjects/ScalaLab
+
+> sbt console
+
+> import org.apache.spark.SparkConf
+> import org.apache.spark.SparkContext
+
+> val conf = new org.apache.spark.SparkConf().setAppName("card").setMaster("local")
+> val sc = new org.apache.spark.SparkContext(conf)
+
+> val cards = sc.textFile("/Users/hadoop/desktop/data-master/cards/deckofcards.txt")
+> val cardsMap = cards.map(rec => (rec.split("\\|")(1),1))
+> val cardsMapRBK = cardsMap.reduceByKey((a,b)=>a+b)
+
+### Tab delimited###
+
+>val cardsMapGBKSum = cardsMapGBK.map(rec => (rec._1+'|'+rec._2.sum))
+val cardsMapGBKSum = cardsMapGBK.map(rec => (rec._1+'\t'+rec._2.sum))
+
+
+
+
+
+
+
