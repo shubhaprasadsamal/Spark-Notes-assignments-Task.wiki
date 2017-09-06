@@ -90,10 +90,16 @@ val orderJoin = ordersMap.join(order_itemsMap)
 
 val orderJoinMap = orderJoin.map(rec => rec._2)
 
+*** Find the total revenue per day:
+
 val orderJoinMapRBK = orderJoinMap.reduceByKey(_+_)
 val orderJoinMapRBKTab= orderJoinMapRBK.map(rec => (rec._1+'|'+rec._2)) <- O/P as Tab delimeted
 
 val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
+
+*** Find total revenue and total order per day:
+
+
 
 *** Write the same program using aggregateByKey
 *** Write the same program using IntellijIdea
