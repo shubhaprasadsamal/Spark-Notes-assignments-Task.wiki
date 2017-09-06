@@ -62,6 +62,8 @@ scala-application.properties
 	dev.user = hr_ro
 	dev.pw = itversity
 
+### Orders & Order_Items Problem:
+
 To lunch Scala from you Local:
 
  -Go to projects under where IdeaProjects
