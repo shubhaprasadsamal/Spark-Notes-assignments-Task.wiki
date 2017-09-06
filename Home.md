@@ -96,6 +96,7 @@ val orderJoinMapRBKTab= orderJoinMapRBK.map(rec => (rec._1+'|'+rec._2)) <- O/P a
 val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
 
 *** Write the same program using aggregateByKey
+*** Write the same program using IntellijIdea
 
 
 09/01/2017 - Class 10
