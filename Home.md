@@ -90,14 +90,14 @@ val orderJoin = ordersMap.join(order_itemsMap)
 
 val orderJoinMap = orderJoin.map(rec => rec._2)
 
-*** Find the total revenue per day:
+### *** Find the total revenue per day:
 
 val orderJoinMapRBK = orderJoinMap.reduceByKey(_+_)
 val orderJoinMapRBKTab= orderJoinMapRBK.map(rec => (rec._1+'|'+rec._2)) <- O/P as Tab delimeted
 
 val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
 
-*** Find total revenue and total order per day:
+### *** Find total revenue and total order per day:
 
 
 
@@ -134,7 +134,7 @@ res8: Array[String] = Array(BLACK, SPADE, 2)
 
 RDD map - first element starts with 0
 
-Cards Programing:
+### Cards Programing:
 
 > cd /IdeaProjects/ScalaLab
 
