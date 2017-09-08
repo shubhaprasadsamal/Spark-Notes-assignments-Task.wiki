@@ -101,7 +101,7 @@ val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
 
 ### *** Find total revenue and total order per day:
 
-
+val orderJoinMapABK = orderJoinMap.aggregateByKey((0.0,0))((agg,val) => (agg._1+val,agg._2+1),(Red1,Red2) => (Red1._1+Red2._1,Red1._2+Red2._2)) - Erroring Out
 
 *** Write the same program using aggregateByKey
 *** Write the same program using IntellijIdea
