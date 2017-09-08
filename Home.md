@@ -101,6 +101,20 @@ val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
 
 ### *** Find total revenue and total order per day:
 
+val orders = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+val ordersFilter = orders.filter(rec => rec.split(",")(3) == "CLOSED" || rec.split(",")(3) == "COMPLETE") 
+val ordersMap = ordersFilter.map(rec => (rec.split(",")(0).toInt,rec.split(",")(1)))
+
+
+val order_items = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
+
+val order_itemsMap = order_items.map(rec => (rec.split(",")(1).toInt,rec.split(",")(4).toDouble))
+
+val orderJoin = ordersMap.join(order_itemsMap)
+
+val orderJoinMap = orderJoin.map(rec => rec._2)
+
 val orderJoinMapABK = orderJoinMap.aggregateByKey((0.0,0))((agg,val) => (agg._1+val,agg._2+1),(Red1,Red2) => (Red1._1+Red2._1,Red1._2+Red2._2)) - Erroring Out
 
 *** Write the same program using aggregateByKey
