@@ -82,7 +82,7 @@ val conf = new org.apache.spark.SparkConf().setAppName("Test").setMaster("local"
 val sc = new org.apache.spark.SparkContext(conf)
 
 val orders = sc.textFile("/Users/hadoop/Desktop/data-master/retail_db/orders")
-val ordersFilter = orders.filter(rec => rec.split(",")(3) == "CLOSED" || rec.split(",")(3) == "COMPLETE")
+val ordersFilter = orders.filter(rec => rec.split(",")(3) == "CLOSED" || rec.split(",")(3) == "COMPLETE")             
 val ordersMap = ordersFilter.map(rec => (rec.split(“,”)(0).toInt,rec.split(",")(1)))
 
 val order_items = sc.textFile("/Users/hadoop/Desktop/data-master/retail_db/order_items")
@@ -176,7 +176,9 @@ val cardsMapGBKSum = cardsMapGBK.map(rec => (rec._1+'\t'+rec._2.sum))
 ### Sorting ###
 
 val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+
 val productsFilter = products.filter(rec => rec.split(",")(4) != " ")
+
 val productsFilterMap = productsFilter.map(rec => rec.split(",")(4).toFloat).first()
 
 
