@@ -171,6 +171,15 @@ RDD map - first element starts with 0
 >val cardsMapGBKSum = cardsMapGBK.map(rec => (rec._1+'|'+rec._2.sum))
 val cardsMapGBKSum = cardsMapGBK.map(rec => (rec._1+'\t'+rec._2.sum))
 
+09/10:
+
+### Sorting ###
+
+val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+val productsFilter = products.filter(rec => rec.split(",")(4) != " ")
+val productsFilterMap = productsFilter.map(rec => rec.split(",")(4).toFloat).first()
+
+
 
 
 
