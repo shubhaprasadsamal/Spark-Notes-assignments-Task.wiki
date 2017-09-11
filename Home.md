@@ -197,6 +197,28 @@ productsFilter.takeOrdered(5)(Ordering[Float].on(k => k.split(",")(4).toFloat)).
 
 productsFilter.takeOrdered(5)(Ordering[Float].on(k => -k.split(",")(4).toFloat)).foreach(println)
 
+### Product - Category Problem:
+
+Display all record by Product category ID and Price:
+
+Descending order of Product Category ID and ascending order of Price:
+
+val productsFilterMap = productsFilter.map(r => ((r.split(",")(1).toInt,r.split(",")(4).toFloat),r))
+
+productsFilterMap.sortByKey(false).take(10).foreach(println)
+
+Ascending order of Product Category ID and descending order of Price: 
+
+val productsFilterMap = productsFilter.map(r => ((r.split(",")(1).toInt,-r.split(",")(4).toFloat),r))
+
+productsFilterMap.sortByKey().take(10).foreach(println) --- Think again
+
+### Get top 5 Product for each Category:
+
+
+
+
+
 
 
 
