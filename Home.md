@@ -177,7 +177,7 @@ val cardsMapGBKSum = cardsMapGBK.map(rec => (rec._1+'\t'+rec._2.sum))
 
 val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
 
-val productsFilter = products.filter(rec => rec.split(",")(4) != " ")
+val productsFilter = products.filter(rec => rec.split(",")(4) != "")
 
 val productsFilterMap = productsFilter.map(rec => rec.split(",")(4).toFloat).first()
 
