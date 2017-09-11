@@ -181,7 +181,21 @@ val productsFilter = products.filter(rec => rec.split(",")(4) != "")
 
 val productsFilterMap = productsFilter.map(rec => rec.split(",")(4).toFloat).first()
 
+val productsFilterMap = productsFilter.map(rec => rec.split(",")(4).toFloat).top(1)
 
+val productsFilterMap = productsFilter.map(rec => (rec.split(",")(4).toFloat,rec)).sortByKey().take(5).foreach(println) - Default Ascending Order
+
+val productsFilterMap = productsFilter.map(rec => (rec.split(",")(4).toFloat,rec)).sortByKey(false).take(5).foreach(println) - Descending Order
+
+val productsFilterMap = productsFilter.map(rec => (rec.split(",")(4).toFloat,rec)).sortByKey(false).map(a => a._1 + " " + a._2).take(1).foreach(println)
+
+val productsFilterMap = productsFilter.map(rec => (rec.split(",")(4).toFloat,rec)).sortByKey(false).map(a => a._1 + "|" + a._2).take(1).foreach(println)
+
+### TakeOrder()
+
+productsFilter.takeOrdered(5)(Ordering[Float].on(k => k.split(",")(4).toFloat)).foreach(println)
+
+productsFilter.takeOrdered(5)(Ordering[Float].on(k => -k.split(",")(4).toFloat)).foreach(println)
 
 
 
