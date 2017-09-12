@@ -215,6 +215,18 @@ productsFilterMap.sortByKey().take(10).foreach(println) --- Think again
 
 ### Get top 5 Product for each Category:
 
+val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/products")
+
+val productsFilter = products.filter(rec => rec.split(",")(4) != "")
+
+val productsFilterMap = productsFilter.map(rec => (rec.split(",")(1).toInt,rec.split(",")(4).toFloat,rec.split(",")(2)))
+
+val category = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/categories")
+
+val categoryMap = category.map(rec => (rec.split(",")(0).toInt,rec.split(",")(2)))
+
+val join = categoryMap.join(productsFilterMap)
+
 
 
 
