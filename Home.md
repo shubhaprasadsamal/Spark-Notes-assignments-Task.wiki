@@ -219,6 +219,25 @@ val products = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/produc
 
 val productsFilter = products.filter(rec => rec.split(",")(4) != "")
 
+*** val productsFilterMap = productsFilter.map(rec => (rec.split(",")(1).toInt,rec))
+
+*** val joinRDD = productsFilterMap.join(categoryMap)
+
+*** val joinRDDMap = joinRDD.map(rec => (rec._2._2,rec._2._1))
+
+*** val joinRDDMapGBK = joinRDDMap.groupByKey()
+
+### Scala API:
+
+*** l.sortBy(k => k.split(",")(4))
+
+*** def topNProducts(rec: (String, Iterable[String]),topN: Int): Iterable[(String,String)] = {
+     | rec._2.toList.sortBy(k => k.split(",")(4).toFloat).take(topN).map(r => (rec._1,r))}
+
+*** val joinRDDMapGBKflatMap = joinRDDMapGBK.flatMap(rec => topNProducts(rec,4))
+
+
+
 val productsFilterMap = productsFilter.map(rec => (rec.split(",")(1).toInt,rec.split(",")(4).toFloat,rec.split(",")(2)))
 
 // val productsFilterMap = productsFilter.map(rec => ((rec.split(",")(1).toInt,rec.split(",")(4).toFloat),rec))
