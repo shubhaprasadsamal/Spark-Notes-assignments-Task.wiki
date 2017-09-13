@@ -221,6 +221,10 @@ val productsFilter = products.filter(rec => rec.split(",")(4) != "")
 
 *** val productsFilterMap = productsFilter.map(rec => (rec.split(",")(1).toInt,rec))
 
+val category = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/categories")
+
+val categoryMap = category.map(rec => (rec.split(",")(0).toInt,rec.split(",")(2)))
+
 *** val joinRDD = productsFilterMap.join(categoryMap)
 
 *** val joinRDDMap = joinRDD.map(rec => (rec._2._2,rec._2._1))
@@ -229,6 +233,8 @@ val productsFilter = products.filter(rec => rec.split(",")(4) != "")
 
 ### Scala API:
 
+*** val l = List("361,17,Bowflex Uppercut,,129.99,http://images.acmesports.sports/Bowflex+Uppercut", "362,17,Perfect Fitness Perfect Ab Strap Pro,,29.99,http://images.acmesports.sports/Perfect+Fitness+Perfect+Ab+Strap+Pro")
+
 *** l.sortBy(k => k.split(",")(4))
 
 *** def topNProducts(rec: (String, Iterable[String]),topN: Int): Iterable[(String,String)] = {
@@ -236,11 +242,9 @@ val productsFilter = products.filter(rec => rec.split(",")(4) != "")
 
 *** val joinRDDMapGBKflatMap = joinRDDMapGBK.flatMap(rec => topNProducts(rec,4))
 
-val productsFilterMap = productsFilter.map(rec => (rec.split(",")(1).toInt,rec.split(",")(4).toFloat,rec.split(",")(2)))
+------- Solve the problem without using flatMap rather using Map only
 
-val category = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/categories")
 
-val categoryMap = category.map(rec => (rec.split(",")(0).toInt,rec.split(",")(2)))
 
 
 
