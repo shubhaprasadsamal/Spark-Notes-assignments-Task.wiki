@@ -236,26 +236,13 @@ val productsFilter = products.filter(rec => rec.split(",")(4) != "")
 
 *** val joinRDDMapGBKflatMap = joinRDDMapGBK.flatMap(rec => topNProducts(rec,4))
 
-
-
 val productsFilterMap = productsFilter.map(rec => (rec.split(",")(1).toInt,rec.split(",")(4).toFloat,rec.split(",")(2)))
-
-// val productsFilterMap = productsFilter.map(rec => ((rec.split(",")(1).toInt,rec.split(",")(4).toFloat),rec))
-
-// val productsFilterMap = productsFilter.map(rec => ((rec.split(",")(1).toInt,rec.split(",")(4).toFloat),rec))
-
-//val productsFilterMap = productsFilter.map(rec => ((rec.split(",")(1).toInt,-rec.split(",")(4).toFloat),rec)).sortByKey()
-
-//productsFilterMap.take(5).foreach(println)
-// val productsFilterMap2 = productsFilterMap.map(rec => (rec._1._1,rec._2))
 
 val category = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/categories")
 
 val categoryMap = category.map(rec => (rec.split(",")(0).toInt,rec.split(",")(2)))
 
-val joinRDD = categoryMap.join(productsFilterMap2)
 
-// val joinRDD = productsFilterMap2.join(categoryMap)
 
 
 
