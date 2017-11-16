@@ -12,7 +12,7 @@ gw01.itversity.com:8080
 
 Sqoop: $ mysql -u retail_dba -h nn01.itversity.com -p
 
-*Testing Scoop connectivity: 
+* Testing Scoop connectivity: 
 
 $ sqoop eval - -connect “jdbc:mysql://nn01.itversity.com:3306/retail_db” \
 					> - -username retail_dba \
