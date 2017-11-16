@@ -78,18 +78,26 @@ To lunch Scala from you Local:
 Spark:
 
 import org.apache.spark.SparkConf
+
 import org.apache.spark.SparkContext
 
 
 val conf = new org.apache.spark.SparkConf().setAppName("Test").setMaster("local")
+
 val sc = new org.apache.spark.SparkContext(conf)
 
 val orders = sc.textFile("/Users/hadoop/Desktop/data-master/retail_db/orders")
-val ordersFilter = orders.filter(rec => rec.split(",")(3) == "CLOSED" || rec.split(",")(3) == "COMPLETE")             
+
+val ordersFilter = orders.filter(rec => rec.split(",")(3) == "CLOSED" || rec.split(",")(3) == "COMPLETE")
+             
 val ordersMap = ordersFilter.map(rec => (rec.split(“,”)(0).toInt,rec.split(",")(1)))
 
+
+
 val order_items = sc.textFile("/Users/hadoop/Desktop/data-master/retail_db/order_items")
+
 val order_itemsMap = order_items.map(rec => (rec.split(“,”)(1).toInt,rec.split(“,”)(4).toDouble))
+
 
 val orderJoin = ordersMap.join(order_itemsMap)
 
@@ -98,7 +106,9 @@ val orderJoinMap = orderJoin.map(rec => rec._2)
 ### *** Find the total revenue per day:
 
 val orderJoinMapRBK = orderJoinMap.reduceByKey(_+_)
+
 val orderJoinMapRBKTab= orderJoinMapRBK.map(rec => (rec._1+'|'+rec._2)) <- O/P as Tab delimeted
+
 
 val orderJoinMapGBK = orderJoinMap.groupByKey().map(rec => (rec._1,rec._2.sum))
 
