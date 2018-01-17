@@ -145,11 +145,18 @@ Create New file:
 		Press [Enter]
 		Press [Ctrl] - [D] - To come out from the editor
 	
-	vi Editor:
+	vi Editor: (Without Saving the changes)
 
                 click on [Esc]
 		:
 		q!
+
+
+vi Editor: (With Saving the changes)
+
+                click on [Esc]
+		:
+		wq
 
 Couple of Map transformation:
 
