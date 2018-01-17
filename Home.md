@@ -147,6 +147,7 @@ Create New file:
 	
 	vi Editor:
 
+                click on [Esc]
 		:
 		q!
 
